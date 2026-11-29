@@ -190,5 +190,21 @@ class FahGNNTests(unittest.TestCase):
         self.assertEqual(output.edge_id.tolist(), self.frame.edge_id.tolist())
 
 
+class SupportScoreMetricTests(unittest.TestCase):
+    def test_weighted_auroc_ties_and_group_multiplicities(self):
+        from fah_support_score import weighted_auroc
+        from sklearn.metrics import roc_auc_score
+        labels = np.array([0, 1, 1, 0, 1, 0])
+        weights = np.array([3, 2, 0, 4, 5, 1])
+        for scores in (labels.astype(float), -labels.astype(float),
+                       np.ones(6), np.array([.1, .4, .4, .4, .8, .9])):
+            actual = weighted_auroc(scores, labels, weights)
+            self.assertAlmostEqual(actual, roc_auc_score(labels, scores, sample_weight=weights))
+            self.assertGreaterEqual(actual, 0.)
+            self.assertLessEqual(actual, 1.)
+        self.assertAlmostEqual(weighted_auroc(np.ones(6), labels, weights), .5)
+        self.assertTrue(np.isnan(weighted_auroc(np.ones(6), np.ones(6), weights)))
+
+
 if __name__ == "__main__":
     unittest.main()
