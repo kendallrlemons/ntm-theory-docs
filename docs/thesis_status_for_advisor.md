@@ -223,6 +223,18 @@ comparison does not establish causal savings or an optimal anchor choice.
 
 PNG slide version: [fah_route1.png](fah_route1.png).
 
+An [extension with uniform random selection](fah_random_selection_results.md)
+uses the same source-specific quotas and cohort. Random selection has an
+expected selected mean of 0.4929; LOMAP selects a mean 15.2% lower, and
+descriptor trees, hybrid GNN, and hypersphere GNN select means about 25%
+lower. Each scoring policy's paired difference from random expectation
+is below zero throughout its 95% chemistry-group bootstrap interval.
+The hypersphere differences from descriptor trees and hybrid GNN include
+zero for this decision, despite its stronger overall prediction metrics.
+These are reductions in mean selected historical standard error, not
+compute savings. LOMAP-component trees remain pending in that extension
+because their saved per-edge predictions were unavailable locally.
+
 The frozen values are in [fah_headline_intervals.json](fah_headline_intervals.json).
 Regenerate that JSON from saved evaluation folders with
 [`living_network/fah_headline_intervals.py`](../living_network/fah_headline_intervals.py):
